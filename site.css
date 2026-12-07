@@ -1,0 +1,17 @@
+body {
+    font-size: 1.125rem;
+}
+
+.monthly-diary {
+    touch-action: pan-y pinch-zoom;
+}
+
+@media (max-width: 600px) {
+    nav {
+        flex-wrap: wrap;
+    }
+
+    img {
+        max-width: 100%;
+    }
+}
