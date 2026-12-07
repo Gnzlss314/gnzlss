@@ -1,14 +1,11 @@
 .layouts { border: 0; padding: 0; margin: 0 auto 12px; text-align: center; }
 .layouts legend { position: absolute; clip-path: inset(50%); }
 .layouts label { cursor: pointer; white-space: nowrap; }
-.retro-title, .home-sea, .rowing-boat { display: none; }
+.retro-title, .sea-cover, .cover-wordmark, .rowing-boat { display: none; }
 
 [data-layout="standard"] .wrapper { padding-top: 2rem; }
 [data-layout="standard"] .layouts { position: absolute; inset: 10px 16px auto auto; margin: 0; }
 
-[data-layout="modern"] {
-    font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-}
 :is([data-layout="retro"], [data-layout="modern"]) .home-head > img { display: none !important; }
 
 [data-layout="retro"] {
@@ -43,93 +40,13 @@
 [data-layout="retro"] .card h2 { background: #d7d5ff; padding: 3px 8px; }
 [data-layout="retro"] .card p { padding: 4px 8px; }
 
-[data-layout="modern"] { --blue: #123da4; --card-paper: #fffcf6; background: #eee6da; color: #100f10; }
-[data-layout="modern"] .wrapper { max-width: 1440px; margin: auto; padding: 18px clamp(14px, 2vw, 32px); }
-[data-layout="modern"] .home-head { display: grid; grid-template-columns: 1fr auto; align-items: end; border-bottom: 2px solid; margin-bottom: 15px; }
-[data-layout="modern"] header { grid-row: span 2; font-size: clamp(44px, 7vw, 108px); line-height: 1.15; text-align: left; }
-[data-layout="modern"] header::before {
-    content: "";
-    display: inline-block;
-    width: .65em;
-    height: .65em;
-    border-radius: 0 100% 0 0;
-    background: var(--blue);
-    margin-right: -.14em;
-}
-[data-layout="modern"] .layouts { margin: 0 0 10px auto; font-size: 16px; }
-[data-layout="modern"] .layouts label:has(:checked) { color: var(--blue); text-decoration: underline; }
-[data-layout="modern"] nav { margin: 0; border: 0; gap: clamp(12px, 2.6vw, 40px); }
-[data-layout="modern"] nav a { font-weight: bold; font-size: clamp(16px, 2vw, 28px); }
-[data-layout="modern"] .counter { grid-column: 1 / -1; order: 3; font-size: 12px; }
-[data-layout="modern"] .home-content { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
-[data-layout="modern"] .card {
-    grid-column: span 2;
-    margin: 0;
-    background-color: var(--card-paper);
-    border: 1px solid;
-    padding: clamp(14px, 2vw, 32px);
-    overflow-wrap: anywhere;
-}
-[data-layout="modern"] .card h2 { font-size: clamp(24px, 2.6vw, 40px); line-height: 1.25; }
-[data-layout="modern"] .card a { color: inherit; text-decoration: none; }
-[data-layout="modern"] .card a:hover { text-decoration: underline; }
-[data-layout="modern"] .card p { font-size: clamp(22px, 1.8vw, 26px); line-height: 1.65; }
-[data-layout="modern"] .card:not(:first-of-type) { display: flex; flex-direction: column; }
-[data-layout="modern"] .card:not(:first-of-type)::after {
-    content: "";
-    margin-top: auto;
-    padding-top: 16px;
-    border-bottom: 1px solid var(--blue);
-}
-[data-layout="modern"] .radio-card { container-type: inline-size; }
-[data-layout="modern"] .radio-card h2 { font-size: min(6.4cqi, 26px); white-space: nowrap; }
-[data-layout="modern"] .card:not(:first-of-type) h2 {
-    border-inline-start: 6px solid var(--blue);
-    padding-inline-start: 10px;
-    min-height: 48px;
-    display: flex;
-    align-items: center;
-}
-[data-layout="modern"] .card:first-of-type {
-    grid-column: 1 / -1;
-    padding: 3% 57% 3% 2%;
-    border: 0;
-    min-height: 220px;
-    position: relative;
-}
-[data-layout="modern"] .home-sea {
-    display: block;
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 55%;
-    height: 100%;
-    object-fit: cover;
-}
-[data-layout="modern"] .card:first-of-type h2 { border-left: 8px solid var(--blue); padding-left: 12px; }
-[data-layout="modern"] .card:nth-last-child(-n+2) { grid-column: span 3; }
-[data-layout="modern"] .card:has(a[href*="wikiwiki.jp"]) {
-    background: linear-gradient(45deg, transparent 50%, var(--blue) 50%) top right / 44px 44px no-repeat var(--card-paper);
-}
-[data-layout="modern"] .card:has(a[href="history.html"]) {
-    background: radial-gradient(circle at 108% 78%, var(--blue) 0 14%, transparent 14.3%) var(--card-paper);
-}
-
 @media (max-width: 700px) {
-    [data-layout="retro"] .wrapper, [data-layout="modern"] .home-head, [data-layout="modern"] .home-content { display: block; }
+    [data-layout="retro"] .wrapper { display: block; }
     [data-layout="retro"] .home-head { min-height: auto; border: 0; }
     [data-layout="retro"] nav { flex-direction: row; flex-wrap: wrap; }
     [data-layout="retro"] .retro-title { display: none; }
     [data-layout="retro"] .home-content { margin-top: 16px; }
-    [data-layout="modern"] .card { margin-bottom: 12px; }
-    [data-layout="modern"] .card:first-of-type { padding: 12px 0 0; }
-    [data-layout="modern"] .home-sea {
-        position: static;
-        width: 100%;
-        height: auto;
-        aspect-ratio: 2.2;
-        margin-top: 12px;
-    }
+
 }
 
 [data-layout="retro"] header::before {
@@ -144,7 +61,117 @@
     [data-layout="retro"] .rowing-boat { width: 96px; height: auto; }
 }
 
-@media (min-width: 701px) and (max-width: 1000px) {
-    [data-layout="modern"] .card:not(:first-of-type) { grid-column: span 3; }
-    [data-layout="modern"] .card:last-child { grid-column: 1 / -1; }
+[data-layout="modern"] {
+    --ink: #18252d;
+    --cream: #f6f4ee;
+    --line: #aaa693;
+    --mincho: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
+    --gutter: clamp(16px, 4.4vw, 58px);
+    background: var(--cream);
+    color: var(--ink);
+}
+[data-layout="modern"] .wrapper { max-width: none; margin: 0; padding: 0; }
+[data-layout="modern"] .home-head {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 3vw, 40px);
+    padding: 15px clamp(16px, 4vw, 52px);
+}
+[data-layout="modern"] header { margin: 0; font: 17px/1.5 sans-serif; letter-spacing: .14em; }
+[data-layout="modern"] .site-name { display: none; }
+[data-layout="modern"] .cover-wordmark { display: inline; }
+[data-layout="modern"] .counter { display: none; }
+[data-layout="modern"] nav { gap: 1em; border: 0; margin: 0 0 0 auto; padding: 0; }
+[data-layout="modern"] a { color: inherit; }
+[data-layout="modern"] nav a { font-size: 16px; }
+[data-layout="modern"] nav [aria-current],
+[data-layout="modern"] a:hover { text-decoration: underline; text-underline-offset: .28em; }
+[data-layout="modern"] .layouts { order: 1; margin: 0; font-size: 16px; }
+[data-layout="modern"] .layouts label { display: inline-block; padding: 3px 8px; border: 1px solid transparent; border-radius: 50%; }
+[data-layout="modern"] .layouts label:has(:checked) { border-color: currentColor; }
+[data-layout="modern"] .layouts label:focus-within { outline: 2px solid currentColor; }
+[data-layout="modern"] .layouts input { position: absolute; clip-path: inset(50%); }
+[data-layout="modern"] .sea-cover {
+    display: block;
+    position: relative;
+    isolation: isolate;
+    height: clamp(320px, 40.2vw, 530px);
+    color: white;
+}
+.sea-cover img, .sea-cover::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sea-cover img { object-fit: cover; object-position: center 57%; z-index: -2; }
+.sea-cover::before { content: ""; z-index: -1; background: linear-gradient(0deg, #0c263d9c, transparent 70%); }
+.sea-cover h1 {
+    position: absolute;
+    left: var(--gutter);
+    bottom: clamp(22px, 2.6vw, 34px);
+    margin: 0;
+    font: 800 clamp(44px, 8.34vw, 110px)/1.15 var(--mincho);
+    letter-spacing: -.075em;
+    isolation: isolate;
+}
+.sea-cover h1::before {
+    content: "";
+    display: inline-block;
+    width: .58em;
+    height: .58em;
+    border-radius: 0 100% 0 0;
+    background: #204ac7;
+    margin-right: -.14em;
+    vertical-align: -.04em;
+    position: relative;
+    z-index: -1;
+}
+.sea-cover a {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: clamp(12px, 1.5vw, 20px) clamp(18px, 3.4vw, 44px);
+    background: #163f91;
+    font-size: clamp(17px, 1.6vw, 21px);
+    font-weight: 700;
+    line-height: 1.85;
+    text-decoration: none;
+}
+[data-layout="modern"] .home-content,
+[data-layout="modern"] footer { max-width: 1440px; margin-inline: auto; }
+[data-layout="modern"] .wrapper { padding-inline: var(--gutter); }
+[data-layout="modern"] :is(.home-head, .sea-cover) { margin-inline: calc(-1 * var(--gutter)); }
+[data-layout="modern"] .home-content { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+[data-layout="modern"] .card {
+    grid-column: span 2;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid #a4aca9;
+    background: transparent;
+    padding: 26px clamp(16px, 3vw, 40px) 24px 0;
+}
+[data-layout="modern"] .card:nth-of-type(2),
+[data-layout="modern"] .radio-card { grid-column: span 3; }
+[data-layout="modern"] .card:first-of-type {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 35% 1fr;
+    gap: 22px;
+    border: 0;
+    border-bottom: 3px solid #204791;
+    padding: 40px 0;
+}
+[data-layout="modern"] .card:first-of-type br { display: none; }
+[data-layout="modern"] .card h2 { font: 700 24px/1.5 var(--mincho); }
+[data-layout="modern"] .card:first-of-type h2 { font-size: clamp(26px, 3vw, 33px); }
+[data-layout="modern"] .card p { font-size: 16px; line-height: 1.85; }
+[data-layout="modern"] .card:first-of-type p { font-size: 17px; }
+[data-layout="modern"] .card h2 a { text-decoration: none; }
+[data-layout="modern"] .card h2 a:hover { text-decoration: underline; }
+[data-layout="modern"] .radio-card { container-type: inline-size; }
+[data-layout="modern"] .radio-card h2 { font-size: min(7cqi, 24px); }
+[data-layout="modern"] footer { margin-top: 22px; border-top: 1px solid #a4aca9; padding: 18px 0; text-align: left; color: inherit; letter-spacing: .08em; font-size: 14px; }
+@media (max-width: 700px) {
+    [data-layout="modern"] .home-head { flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    [data-layout="modern"] nav { order: 2; width: 100%; margin: 0; justify-content: space-between; }
+    .sea-cover h1 { bottom: 68px; }
+    [data-layout="modern"] .home-content { display: block; }
+    [data-layout="modern"] .card { padding: 20px 0; }
+    [data-layout="modern"] .card:first-of-type { display: block; padding: 24px 0; }
 }
