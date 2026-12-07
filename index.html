@@ -112,15 +112,26 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="home.css">
+    <script src="home.js" defer></script>
 </head>
 <body>
     <div class="wrapper">
+        <div class="home-head">
         <header>回転機関</header>
+        <fieldset class="layouts" hidden>
+            <legend>表示スタイル</legend>
+            <label><input type="radio" name="layout" value="standard" checked>標準</label>
+            <label><input type="radio" name="layout" value="retro">90年代</label>
+            <label><input type="radio" name="layout" value="modern">モダン</label>
+        </fieldset>
         <!-- <div class="subtitle">My First Website</div> -->
 
+        <div class="counter">
         <!-- FC2カウンター ここから -->
 <script language="javascript" type="text/javascript" src="//counter1.fc2.com/counter.php?id=28993462&main=1"></script><noscript><img src="//counter1.fc2.com/counter_img.php?id=28993462&main=1" /></noscript>
 <!-- FC2カウンター ここまで -->
+        </div>
         
         <!-- ナビゲーション -->
         <img src="pics1902.png" alt="写真" width="300"
@@ -132,6 +143,9 @@
             <a href="profile.html">プロフィール</a>
             <a href="link.html">リンク</a>
         </nav>
+        </div>
+        <main class="home-content">
+        <h1 class="retro-title">⚙ 回転機関 ⚙</h1>
 
         <!-- 1つめのカード：あいさつ -->
         <div class="card">
@@ -172,6 +186,7 @@
             <p>回転機関の歴史。（工事中）</p>
         </div>
 
+        </main>
 <!-- <div id="disqus_thread"></div>
 <script>
     /**
