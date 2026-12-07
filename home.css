@@ -162,6 +162,13 @@
 [data-layout="modern"] .card:first-of-type h2 { font-size: clamp(26px, 3vw, 33px); }
 [data-layout="modern"] .card p { font-size: 16px; line-height: 1.85; }
 [data-layout="modern"] .card:first-of-type p { font-size: 17px; }
+[data-layout="modern"] .card:has(h2 a) { position: relative; }
+[data-layout="modern"] .card h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+[data-layout="modern"] .card:has(h2 a:is(:hover, :focus-visible)) { background-color: white; }
 [data-layout="modern"] .card h2 a { text-decoration: none; }
 [data-layout="modern"] .card h2 a:hover { text-decoration: underline; }
 [data-layout="modern"] .radio-card { container-type: inline-size; }
