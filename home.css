@@ -1,14 +1,18 @@
 .layouts { border: 0; padding: 0; margin: 0 auto 12px; text-align: center; }
 .layouts legend { position: absolute; clip-path: inset(50%); }
 .layouts label { cursor: pointer; white-space: nowrap; }
-.retro-title { display: none; }
+.retro-title, .home-sea { display: none; }
 
-:is([data-layout="retro"], [data-layout="modern"]) {
+[data-layout="standard"] .home-head { display: flex; flex-direction: column; }
+[data-layout="standard"] .layouts { order: -1; align-self: flex-end; margin: 0 0 8px; }
+
+[data-layout="modern"] {
     font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
 }
 :is([data-layout="retro"], [data-layout="modern"]) .home-head > img { display: none !important; }
 
 [data-layout="retro"] {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
     color: #111;
     background: radial-gradient(circle, #3dd 1px, white 2px) 0 0 / 10px 10px;
 }
@@ -47,7 +51,7 @@
     content: "";
     display: inline-block;
     width: .65em;
-    height: .85em;
+    height: .65em;
     border-radius: 0 100% 0 0;
     background: var(--blue);
     margin-right: -.12em;
@@ -69,20 +73,32 @@
 [data-layout="modern"] .card h2 { font-size: clamp(24px, 2.6vw, 40px); line-height: 1.25; }
 [data-layout="modern"] .card a { color: inherit; text-decoration: none; }
 [data-layout="modern"] .card a:hover { text-decoration: underline; }
-[data-layout="modern"] .card:has(a)::after {
-    content: "→";
-    display: block;
-    margin-top: 12px;
-    border-bottom: 1px solid;
-    color: var(--blue);
-    text-align: right;
+[data-layout="modern"] .card p { font-size: clamp(20px, 1.7vw, 24px); }
+[data-layout="modern"] .card:not(:first-of-type) { display: flex; flex-direction: column; }
+[data-layout="modern"] .card:not(:first-of-type)::after {
+    content: "";
+    margin-top: auto;
+    padding-top: 16px;
+    border-bottom: 1px solid var(--blue);
 }
+[data-layout="modern"] .radio-card { container-type: inline-size; }
+[data-layout="modern"] .radio-card h2 { font-size: min(6.4cqi, 26px); white-space: nowrap; }
+[data-layout="modern"] .radio-platform { display: none; }
 [data-layout="modern"] .card:first-of-type {
     grid-column: 1 / -1;
     padding: 3% 57% 3% 2%;
     border: 0;
     min-height: 220px;
-    background: url(home-assets/radio.webp) right center / 55% 100% no-repeat;
+    position: relative;
+}
+[data-layout="modern"] .home-sea {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 55%;
+    height: 100%;
+    object-fit: cover;
 }
 [data-layout="modern"] .card:first-of-type h2 { border-left: 8px solid var(--blue); padding-left: 12px; }
 [data-layout="modern"] .card:nth-last-child(-n+2) { grid-column: span 3; }
@@ -101,12 +117,12 @@
     [data-layout="retro"] .retro-title { display: none; }
     [data-layout="retro"] .home-content { margin-top: 16px; }
     [data-layout="modern"] .card { margin-bottom: 12px; }
-    [data-layout="modern"] .card:first-of-type { padding: 12px 0 0; background: none; }
-    [data-layout="modern"] .card:first-of-type::after {
-        content: "";
-        display: block;
+    [data-layout="modern"] .card:first-of-type { padding: 12px 0 0; }
+    [data-layout="modern"] .home-sea {
+        position: static;
+        width: 100%;
+        height: auto;
         aspect-ratio: 2.2;
-        background: url(home-assets/radio.webp) center / cover;
         margin-top: 12px;
     }
 }
@@ -119,7 +135,7 @@
     background: url(home-assets/windmill.webp) center / contain no-repeat;
 }
 [data-layout="retro"] .home-head::after {
-    background-image: url(home-assets/ship.webp);
+    background-image: url(home-assets/rowboat.webp);
     order: 4;
 }
 @media (max-width: 700px) {
