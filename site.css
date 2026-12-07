@@ -65,6 +65,12 @@ body {
     touch-action: pan-y pinch-zoom;
 }
 
+.monthly-diary .toc summary {
+    padding: 8px 0;
+    color: #0055aa;
+    cursor: pointer;
+}
+
 @media (max-width: 600px) {
     nav {
         flex-wrap: wrap;
