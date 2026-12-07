@@ -2,7 +2,9 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>2026年10月の日記 - 回転機関</title>
+    <link rel="stylesheet" href="site.css">
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue",
@@ -19,7 +21,7 @@
         }
 
         header {
-            font-size: 26px;
+            font-size: 28px;
             font-weight: 600;
             text-align: center;
             margin-bottom: 4px;
@@ -44,7 +46,7 @@
         nav a {
             text-decoration: none;
             color: #333333;
-            font-size: 14px;
+            font-size: 16px;
         }
 
         nav a:hover {
@@ -59,26 +61,26 @@
         }
 
         .entry-title {
-            font-size: 17px;
+            font-size: 19px;
             margin: 0 0 4px 0;
         }
 
         .entry-date {
-            font-size: 12px;
+            font-size: 14px;
             color: #8c8c95;
             margin-bottom: 8px;
         }
 
         .entry p {
             margin: 0;
-            font-size: 14px;
+            font-size: 16px;
             line-height: 1.7;
         }
 
         footer {
             margin-top: 28px;
             text-align: center;
-            font-size: 12px;
+            font-size: 14px;
             color: #8c8c95;
         }
 
@@ -106,7 +108,7 @@
         }
     </style>
 </head>
-<body>
+<body class="monthly-diary">
     <div class="wrapper">
         <header>2026年10月の日記</header>
 
@@ -116,7 +118,7 @@
             <a href="profile.html">プロフィール</a>
             <a href="link.html">リンク</a>
         </nav>
-<a href="2609diary.html">前月</a>　<a href="2611diary.html">翌月</a>
+<a href="2609diary.html" rel="prev">前月</a>　<a href="2611diary.html" rel="next">翌月</a>
             <hr>
         <div class="toc">
         <a href="#d1001">2026-10-1 ゴミ</a>
@@ -438,5 +440,6 @@
 
         <footer>Since 2025.11.14</footer>
     </div>
+    <script src="diary-swipe.js"></script>
 </body>
 </html>
