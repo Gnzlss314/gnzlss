@@ -74,13 +74,14 @@
 [data-layout="modern"] .home-head {
     display: flex;
     align-items: center;
-    gap: clamp(18px, 3vw, 40px);
+    gap: 12px;
+    flex-wrap: wrap;
     padding: 15px clamp(16px, 4vw, 52px);
 }
 [data-layout="modern"] header { margin: 0; font: 17px/1.5 sans-serif; letter-spacing: .14em; }
 [data-layout="modern"] .site-name { display: none; }
 [data-layout="modern"] .cover-wordmark { display: inline; }
-[data-layout="modern"] .counter { display: none; }
+[data-layout="modern"] .counter { display: flex; align-items: center; }
 [data-layout="modern"] nav { gap: 1em; border: 0; margin: 0 0 0 auto; padding: 0; }
 [data-layout="modern"] a { color: inherit; }
 [data-layout="modern"] nav a { font-size: 16px; }
@@ -175,7 +176,8 @@
 [data-layout="modern"] .radio-card h2 { font-size: min(7cqi, 24px); }
 [data-layout="modern"] footer { margin-top: 22px; border-top: 1px solid #a4aca9; padding: 18px 0; text-align: left; color: inherit; letter-spacing: .08em; font-size: 14px; }
 @media (max-width: 700px) {
-    [data-layout="modern"] .home-head { flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    [data-layout="modern"] .home-head { justify-content: flex-start; gap: 12px; }
+    [data-layout="modern"] .layouts { margin-left: auto; }
     [data-layout="modern"] nav { order: 2; width: 100%; margin: 0; justify-content: space-between; }
     .sea-cover h1 { bottom: 68px; }
     [data-layout="modern"] .home-content { display: block; }
