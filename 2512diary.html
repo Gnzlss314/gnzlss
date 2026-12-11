@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>2025年12月の日記 - 回転機関</title>
-    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="site.css?v=diary-cover-1">
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue",
@@ -107,6 +107,7 @@
             padding-bottom: 4px;
         }
     </style>
+    <script src="home.js?v=diary-cover-1" defer></script>
 </head>
 <body class="monthly-diary">
     <div class="wrapper">
@@ -119,7 +120,8 @@
             <a href="link.html">リンク</a>
         </nav>
 
-        <a href="2511diary.html" rel="prev">前月</a>　<a href="2601diary.html" rel="next">翌月</a>
+        <div class="diary-reading">
+            <div class="diary-month-nav"><a href="2511diary.html" rel="prev">前月</a>　<a href="2601diary.html" rel="next">翌月</a></div>
             <hr>
         
         <details class="toc">
@@ -158,6 +160,7 @@
         </details>
 
         <hr>
+            <main class="diary-entries">
         
         <!-- 1つめの日記 -->
         <section id="d1201">
@@ -443,6 +446,8 @@
         </div>
         </section>
 
+            </main>
+        </div>
         <footer>Since 2025.11.14</footer>
     </div>
     <script src="diary-swipe.js"></script>
