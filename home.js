@@ -54,3 +54,24 @@ layouts.addEventListener('change', event => {
         // The selection still applies for the current page.
     }
 });
+
+const diaryIndex = document.querySelector('.monthly-diary .diary-reading .toc');
+if (diaryIndex) {
+    const desktop = window.matchMedia('(min-width: 761px)');
+    let narrowIndexOpen = diaryIndex.open;
+    let usingDesktopIndex = false;
+
+    const updateDiaryIndex = () => {
+        const showDesktopIndex = desktop.matches && document.body.dataset.layout === 'modern';
+        if (showDesktopIndex === usingDesktopIndex) return;
+        if (showDesktopIndex) narrowIndexOpen = diaryIndex.open;
+        diaryIndex.open = showDesktopIndex || narrowIndexOpen;
+        usingDesktopIndex = showDesktopIndex;
+    };
+
+    new MutationObserver(updateDiaryIndex).observe(document.body, {
+        attributes: true, attributeFilter: ['data-layout'],
+    });
+    desktop.addEventListener('change', updateDiaryIndex);
+    updateDiaryIndex();
+}
