@@ -183,6 +183,10 @@ body {
     border-top: 1px solid var(--line);
 }
 
+.listing-page[data-layout="modern"] nav + :is(.card, .entry) {
+    border-top: 0;
+}
+
 .inner-page[data-layout="modern"] :is(.entry-date, footer) { color: #475970; }
 .inner-page[data-layout="modern"] .inner-layouts label:has(:checked) { color: #163f91; }
 
