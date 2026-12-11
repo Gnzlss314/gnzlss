@@ -88,3 +88,77 @@ body {
         max-width: 100%;
     }
 }
+
+.inner-layouts {
+    display: flex;
+    justify-content: flex-end;
+    gap: .6rem;
+    border: 0;
+    padding: 0;
+    margin: 0 0 .75rem;
+    font-size: 1rem;
+}
+
+.inner-page > .inner-layouts {
+    margin: 1rem 1rem .75rem;
+}
+
+.inner-layouts legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.inner-layouts label {
+    display: flex;
+    align-items: center;
+    gap: .15rem;
+    cursor: pointer;
+}
+
+.inner-page[data-layout="retro"] {
+    font-family: "ＭＳ ゴシック", "MS Gothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, "Noto Sans CJK JP", sans-serif;
+    -webkit-font-smoothing: none;
+    color: #111;
+    background: radial-gradient(circle, #3dd 1px, white 2px) 0 0 / 10px 10px;
+}
+
+.inner-page[data-layout="retro"] :is(header, nav, .inner-layouts) {
+    background: #00eeee;
+    padding: .5rem;
+    border: 1px solid #111;
+}
+
+.inner-page[data-layout="retro"] nav { border-block: 3px double #111; }
+.inner-page[data-layout="retro"] nav a { font-weight: bold; }
+.inner-page[data-layout="retro"] a { color: #0000bb; text-decoration: underline; }
+.inner-page[data-layout="retro"] :is(.card, .entry, .toc) { background: white; border: 1px solid #111; }
+.inner-page[data-layout="retro"] .toc { padding-inline: .75rem; }
+.inner-page[data-layout="retro"] :is(.card, .entry) h2 { background: #d7d5ff; padding: .2em .4em; }
+.inner-page[data-layout="retro"] :is(.entry-date, footer) { color: #444; }
+.inner-page[data-layout="retro"] footer { background: white; }
+
+.inner-page[data-layout="modern"] {
+    --ink: #18252d;
+    --line: #a4aca9;
+    --mincho: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
+    background: #f6f4ee;
+    color: var(--ink);
+}
+
+.inner-page[data-layout="modern"] :is(header, h1, h2) { font-family: var(--mincho); }
+.inner-page[data-layout="modern"] header { padding-bottom: .5rem; }
+.inner-page[data-layout="modern"] nav { border-block-color: var(--line); }
+.inner-page[data-layout="modern"] nav a { color: var(--ink); }
+.inner-page[data-layout="modern"] :is(a, .toc summary) { color: #163f91; }
+.inner-page[data-layout="modern"] .btn { color: white; background: #163f91; }
+.inner-page[data-layout="modern"] :is(.card, .entry, .toc) {
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--line);
+}
+
+.inner-page[data-layout="modern"] :is(.entry-date, footer) { color: #475970; }
+.inner-page[data-layout="modern"] .inner-layouts label:has(:checked) { color: #163f91; }
