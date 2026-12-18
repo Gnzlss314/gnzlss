@@ -67,73 +67,7 @@
         <div class="card">
             <h2>ギン・ザ・ベスト</h2>
             <p>
-                2001年、川の近くで生まれる。畑に囲まれて育つ。好きな食べ物はナン。好きな動物はクジラ。4月から東京数年大学大学院に進学した。好きな呪文はベホイミ。<br>#Requires AutoHotkey v2.0
-#SingleInstance Force
-
-; ===== 設定 =====
-moveTime := 3000  ; 移動時間（ミリ秒）
-
-running := false
-movingUp := true
-
-; F8で開始
-F8::
-{
-    global running, movingUp, moveTime
-
-    if running
-        return
-
-    running := true
-    movingUp := true
-
-    SendEvent "{a down}"
-    SendEvent "{Up down}"
-
-    SetTimer ChangeDirection, moveTime
-}
-
-; 方向転換
-ChangeDirection()
-{
-    global running, movingUp
-    Critical
-
-    if !running
-        return
-
-    if movingUp
-    {
-        SendEvent "{Up up}"
-        SendEvent "{Down down}"
-    }
-    else
-    {
-        SendEvent "{Down up}"
-        SendEvent "{Up down}"
-    }
-
-    movingUp := !movingUp
-}
-
-; 停止処理
-StopMacro(*)
-{
-    global running
-    running := false
-
-    SetTimer ChangeDirection, 0
-    SendEvent "{Up up}{Down up}{a up}"
-}
-
-; F9で停止
-F9::StopMacro()
-
-; F12で終了
-F12::ExitApp()
-
-; 終了時にキーを解放
-OnExit StopMacro
+                2001年、川の近くで生まれる。畑に囲まれて育つ。好きな食べ物はナン。好きな動物はクジラ。4月から東京数年大学大学院に進学した。好きな呪文はベホイミ。
             </p>
         </div>
 
